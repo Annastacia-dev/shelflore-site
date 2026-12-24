@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Shelflore</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 24px; box-sizing: border-box; font: 17px/1.5 system-ui, sans-serif; color: #211a1e; text-align: center; }
+  a { background: #8e1f4b; color: #fff; padding: 14px 28px; border-radius: 99px; text-decoration: none; font-weight: 600; }
+</style>
+<p>Taking you back to Shelflore…</p>
+<a id="open" href="#">Open Shelflore</a>
+<script>
+  // Google and Apple can only send people to a web page, so this one passes them on to
+  // the app. It only ever opens Shelflore. The code it carries is useless without the
+  // cookie held by the phone that started signing in.
+  const from = new URLSearchParams(location.search);
+  const carry = new URLSearchParams();
+  for (const name of ['neon_auth_session_verifier', 'error']) if (from.has(name)) carry.set(name, from.get(name));
+  // Over plain http this is the development server, where the app runs inside Expo Go.
+  const app = location.protocol === 'http:' ? `exp://${location.host}/--/account` : 'shelflore://account';
+  const link = document.getElementById('open');
+  link.href = `${app}?${carry}`;
+  history.replaceState(null, '', location.pathname);
+  // Some Android browsers wait for a tap, which is what the button is for.
+  location.replace(link.href);
+</script>
+</html>
