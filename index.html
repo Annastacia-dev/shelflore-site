@@ -2,13 +2,135 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shelflore</title>
+<title>Shelflore: a book log worth looking at</title>
+<meta name="description" content="Shelflore is a book log for your phone. Save the books you read and want to read, track your pages, keep quotes, and share a book club without spoilers.">
+<meta property="og:title" content="Shelflore">
+<meta property="og:description" content="A book log worth looking at. Coming soon to iPhone and Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shelflore.space/">
+<meta property="og:image" content="https://shelflore.space/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8e1f4b">
+<link rel="canonical" href="https://shelflore.space/">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fonts/figtree-800.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; padding: 24px; box-sizing: border-box; font: 17px/1.5 system-ui, sans-serif; color: #211a1e; text-align: center; }
-  h1 { margin: 0; color: #8e1f4b; font-size: 40px; }
-  a { color: #8e1f4b; }
+  @font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url(fonts/figtree-400.ttf); }
+  @font-face { font-family: Figtree; font-weight: 800; font-display: swap; src: url(fonts/figtree-800.ttf); }
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: #fff; color: #211a1e; font: 18px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip; }
+  h1, h2, p { margin: 0; }
+  h1, h2 { font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 5vw, 52px); }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+  .in { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  .phone { display: block; width: 100%; height: auto; border: 9px solid #211a1e; border-radius: 46px; background: #fff; box-shadow: 0 24px 50px rgb(33 26 30 / .28); }
+
+  header { background: #8e1f4b; color: #fff; overflow: hidden; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  nav b { font-size: 22px; font-weight: 800; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hello { text-align: center; padding: clamp(20px, 4vw, 44px) 0 clamp(32px, 4vw, 48px); }
+  h1 { font-size: clamp(46px, 9vw, 92px); }
+  .hello p { font-size: clamp(18px, 2.2vw, 22px); max-width: 32em; margin: 18px auto 0; color: #fbe6ee; text-wrap: balance; }
+  .hello strong { display: inline-block; margin-top: 24px; background: #f5cf5b; color: #40310a; border-radius: 99px; padding: 12px 24px; font-size: 17px; }
+  .shelf { display: flex; justify-content: center; align-items: flex-end; gap: 7px; height: clamp(400px, 52vw, 520px); overflow: hidden; }
+  .shelf i { flex: none; width: 46px; border-radius: 7px 7px 0 0; box-shadow: inset 7px 0 rgb(0 0 0 / .08); }
+  .shelf div { flex: none; width: min(300px, 68vw); height: 100%; margin-inline: 8px; }
+  .board { height: 14px; background: #fbe6ee; }
+
+  .row { padding-block: clamp(52px, 8vw, 104px); }
+  .row .in { display: grid; grid-template-columns: 1fr minmax(0, 320px); gap: clamp(36px, 8vw, 120px); align-items: center; }
+  .row:nth-of-type(even) .in { grid-template-columns: minmax(0, 320px) 1fr; }
+  .row:nth-of-type(even) .text { order: 2; }
+  .text p { font-size: clamp(18px, 2vw, 21px); margin-top: 18px; max-width: 28em; }
+
+  .bring { text-align: center; padding-block: clamp(60px, 8vw, 110px); }
+  .bring p { font-size: clamp(18px, 2vw, 21px); max-width: 32em; margin: 18px auto 0; text-wrap: balance; }
+  .yours { background: #27365f; color: #fff; padding-block: clamp(56px, 8vw, 100px); }
+  .yours ul { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px 48px; }
+  .yours b { display: block; font-size: 22px; line-height: 1.25; margin-bottom: 4px; }
+  footer { background: #211a1e; color: #e4dce0; padding: 36px 0 48px; font-size: 16px; }
+  footer .in > div { display: flex; flex-wrap: wrap; gap: 0 28px; margin-bottom: 14px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 760px) {
+    .row .in, .row:nth-of-type(even) .in { grid-template-columns: 1fr; justify-items: center; }
+    .row:nth-of-type(even) .text { order: 0; }
+    .text { width: 100%; }
+    .row .phone { width: min(300px, 100%); }
+    .shelf i { width: 34px; }
+  }
 </style>
-<h1>Shelflore</h1>
-<p>A book log for your phone. Coming soon.</p>
-<p><a href="privacy.html">Privacy policy</a></p>
+
+<header>
+  <nav class="in"><b>Shelflore</b><a href="privacy.html">Privacy</a></nav>
+  <div class="in hello">
+    <h1>A book log worth looking at</h1>
+    <p>Save the books you’ve read and the ones you can’t wait to read, all on a shelf that looks as good as your own.</p>
+    <strong>Coming soon to iPhone and Android</strong>
+  </div>
+  <div class="shelf">
+    <i style="height:58%;background:#c9b2e6"></i><i style="height:74%;background:#27365f"></i><i style="height:64%;background:#f2876b"></i><i style="height:82%;background:#a9c9ee"></i><i style="height:52%;background:#f4b9c6"></i><i style="height:70%;background:#2f6b4f"></i><i style="height:60%;background:#f5cf5b"></i>
+    <div><img class="phone" src="images/shelf.webp" width="780" height="1688" alt="The Shelflore app showing a shelf of books in bright cloth colours, with reading progress and a saved quote."></div>
+    <i style="height:78%;background:#f4b9c6"></i><i style="height:56%;background:#2f6b4f"></i><i style="height:86%;background:#c9b2e6"></i><i style="height:66%;background:#f5cf5b"></i><i style="height:72%;background:#f2876b"></i><i style="height:54%;background:#a9c9ee"></i><i style="height:80%;background:#27365f"></i>
+  </div>
+  <div class="board"></div>
+</header>
+
+<main>
+  <section class="row" style="background:#f5cf5b;color:#40310a"><div class="in">
+    <div class="text">
+      <h2>Slide to your page</h2>
+      <p>Drag to where you stopped and get back to your evening. Rate in half stars, note how a book felt, and save the lines you want to keep.</p>
+    </div>
+    <img class="phone" src="images/book.webp" width="780" height="1688" loading="lazy" alt="A book’s page in the app, with a slider set to page 214 of 532.">
+  </div></section>
+
+  <section class="row" style="background:#a9c9ee;color:#16304f"><div class="in">
+    <div class="text">
+      <h2>Watch your year stack up</h2>
+      <p>Every book you finish lands on the pile. Set a goal, then see your pages, your average rating and how long a book usually takes you.</p>
+    </div>
+    <img class="phone" src="images/year.webp" width="780" height="1688" loading="lazy" alt="A year of reading shown as a stack of nine coloured books, with totals underneath.">
+  </div></section>
+
+  <section class="row" style="background:#c9b2e6;color:#311b4e"><div class="in">
+    <div class="text">
+      <h2>Book clubs without spoilers</h2>
+      <p>Pick a book together and talk as you go. A message written on page 341 stays covered until you’ve read that far, unless you choose to peek.</p>
+    </div>
+    <img class="phone" src="images/club.webp" width="780" height="1688" loading="lazy" alt="A book club’s messages. One is covered because it was written on a later page than the reader has reached.">
+  </div></section>
+
+  <section class="row" style="background:#2f6b4f;color:#fff"><div class="in">
+    <div class="text">
+      <h2>Can’t choose what’s next?</h2>
+      <p>Say how long a book you’re in the mood for, and Shelflore picks one from your own want-to-read pile. Not feeling it? Ask for another.</p>
+    </div>
+    <img class="phone" src="images/next.webp" width="780" height="1688" loading="lazy" alt="The app suggesting Little Women from the reader’s want-to-read list.">
+  </div></section>
+
+  <section class="bring in">
+    <h2>Bring your books with you</h2>
+    <p>Move your library over from Goodreads or StoryGraph, with your ratings, reviews and dates. You can take a full copy out again whenever you like.</p>
+  </section>
+
+  <section class="yours"><div class="in">
+    <h2>Your reading is your own</h2>
+    <ul>
+      <li><b>No adverts, no tracking</b>We don’t sell your information or follow you around.</li>
+      <li><b>No account needed</b>Your books can stay on your phone. Make an account to save them online and to join friends and clubs.</li>
+      <li><b>You choose what’s shared</b>Notes and quotes are never shown to other readers. Friends see your shelf only if you turn that on.</li>
+      <li><b>Sign in your way</b>Use your email or Google. With Google, we use your name, email address and profile picture only for your Shelflore account.</li>
+    </ul>
+  </div></section>
+</main>
+
+<footer><div class="in">
+  <div><a href="privacy.html">Privacy policy</a><a href="mailto:hello@shelflore.space">hello@shelflore.space</a></div>
+  <p>Pictures show the app with sample books and readers. Book information comes from Open Library.</p>
+</div></footer>
 </html>
